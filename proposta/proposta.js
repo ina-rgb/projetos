@@ -42,7 +42,7 @@
       ],
       mercado: "Os apps de diarista que existem servem para <b>achar cliente</b>. Nenhum organiza a <b>sua</b> rotina e o <b>seu</b> dinheiro. Este foi feito para isso.",
       precos: [
-        { t: "Mensal", v: "R$ 35/mês", obs: "cerca de um terço de uma diária" },
+        { t: "Mensal", v: "R$ 35/mês", obs: "custa como 1 hora de faxina por mês" },
         { t: "Anual", v: "R$ 350", obs: "2 meses de graça" },
         { t: "Personalização (nome, cor e logo)", v: "R$ 107, uma vez", obs: "grátis no plano anual 🎁" }
       ],
