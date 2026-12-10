@@ -153,4 +153,6 @@ function importBackup(){const file=$('#backupFile').files[0];if(!file)return ale
 render();compactStorage();
 async function checkLicense(){if(DEMO)return;try{const r=await fetch(ROBO+'?id='+LIC_ID,{cache:'no-store'});const j=await r.json();if(!j||!j.existe)return;const v=j.vence||'';try{localStorage.setItem('delicatto-licenca',v||'sem')}catch{}const was=LOCKED;TRIAL_END=v;LOCKED=!!v&&today()>v;render();if(was&&!LOCKED)feedback('✓ App liberado!')}catch{}}
 checkLicense();pull();document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkLicense();if(!sync.pend)pull();else push()}});
-</script></html>
+</script>
+<script charset="utf-8" src="https://ina-rgb.github.io/projetos/proposta/proposta.js" data-app-id="delicatto"></script>
+</html>
