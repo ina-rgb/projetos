@@ -1,0 +1,4 @@
+palavras.txt: lista de palavras em português usada pelo corretor do app.
+Frequência: wordfreq (Robyn Speer), dados CC BY-SA 4.0 - https://github.com/rspeer/wordfreq
+Filtro ortográfico: dictionary-pt (Hunspell pt-BR, projeto VERO), LGPL-3.0 ou MPL-2.0 - https://github.com/wooorm/dictionaries
+palavras.txt é distribuída sob CC BY-SA 4.0.
