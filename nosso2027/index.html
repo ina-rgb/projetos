@@ -8,13 +8,13 @@
 <meta name="description" content="8 saúdes, uma meta para cada uma, 1 minuto por dia.">
 <meta property="og:title" content="Meu 2027">
 <meta property="og:description" content="Um presente para o ano inteiro: 8 saúdes, 1 minuto por dia.">
-<meta property="og:image" content="https://ina-rgb.github.io/projetos/nosso2027/estrela-og.jpg">
+<meta property="og:image" content="https://ina-rgb.github.io/projetos/nosso2027/catavento-og.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meu 2027">
 <meta name="theme-color" content="#E9ECFB">
-<link rel="apple-touch-icon" href="estrela.png">
-<link rel="icon" href="estrela.png">
+<link rel="apple-touch-icon" href="catavento.png">
+<link rel="icon" href="catavento.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;700;800&display=swap">
 <style>
@@ -44,7 +44,7 @@ nav button{min-height:60px;border-radius:16px;font-size:15px;font-weight:700;col
 nav span{display:block;font-size:23px;line-height:1.2}
 nav .on{background:var(--ink);color:#fff}
 .flor{display:block;width:100%;max-width:350px;margin:4px auto}
-.flor .cheia{transform-origin:200px 200px;transition:transform .7s cubic-bezier(.2,.9,.3,1.2)}
+.flor.peq{max-width:196px;margin-bottom:10px}.flor .cheia{transform-origin:0 0}.roda{animation:roda 2.8s cubic-bezier(.15,.6,.25,1)}.desroda{animation:desroda 2.8s cubic-bezier(.15,.6,.25,1)}@keyframes roda{from{transform:rotate(0)}}@keyframes desroda{from{transform:rotate(var(--a))}}
 .flor g.pet{cursor:pointer}
 .lin{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line);min-height:62px}
 .lin:first-of-type{border-top:0}
@@ -60,7 +60,6 @@ nav .on{background:var(--ink);color:#fff}
 input[type=text],textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:13px 14px;background:#fff;margin-top:6px;font-size:18px;font-weight:400}
 textarea{min-height:96px}label{display:block;margin-top:14px;font-weight:700}
 .passos{display:grid;grid-auto-flow:column;gap:5px;margin:4px 0 20px}.passos i{height:9px;border-radius:5px;background:#fff}.passos i.on{background:var(--h,var(--eu))}
-.grande{width:104px;height:104px;border-radius:34px;font-size:54px;display:grid;place-items:center;margin:0 auto 14px;background:color-mix(in srgb,var(--h) 34%,#fff)}
 .res{border-radius:22px;min-height:76px;width:100%;margin-top:12px;font-weight:700;font-size:21px;padding:10px 16px}
 .res small{display:block;font-weight:400;font-size:16px}
 .meio{margin:auto 0}
@@ -87,7 +86,7 @@ textarea{min-height:96px}label{display:block;margin-top:14px;font-weight:700}
 .veu{position:fixed;inset:0;background:#20254fb8;display:flex;align-items:flex-end;z-index:20}.veu>div{background:#fff;border-radius:26px 26px 0 0;width:100%;max-width:520px;margin:0 auto;padding:22px 18px calc(22px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto}
 .conf{position:fixed;top:-20px;width:12px;height:18px;border-radius:4px;animation:cai 2.4s linear forwards;pointer-events:none;z-index:9}
 @keyframes cai{to{transform:translateY(110vh) rotate(540deg)}}
-.abre .pet{animation:abre .6s both cubic-bezier(.2,.9,.3,1.3);transform-origin:200px 200px}
+.abre .pet{animation:abre .6s both cubic-bezier(.2,.9,.3,1.3);transform-origin:200px 186px}
 @keyframes abre{from{transform:scale(.1);opacity:0}}
 .toast{position:fixed;left:16px;right:16px;bottom:120px;max-width:440px;margin:0 auto;background:var(--ink);color:#fff;padding:14px;border-radius:16px;text-align:center;font-weight:700;z-index:10}
 .calmo *,.calmo{animation:none!important;transition:none!important}
@@ -165,10 +164,13 @@ const zap=t=>'https://wa.me/?text='+encodeURIComponent(t);
 const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
 const link=n=>BASE+'#'+new URLSearchParams({eu:n,f:S.fam.join(','),de:S.de||S.eu});
 
-function flor(o={}){const P='M200 200L159 101L200 12L241 101Z',L=o.cheia?1:SA.reduce((t,s)=>{const p=prog(s.id);return t+(p?Math.min(1,p.n/p.a):0)},0)/8;
- return `<svg class="flor ${o.abre?'abre':''}" viewBox="0 0 400 400" role="img" aria-label="Estrela das 8 saúdes"><defs><radialGradient id="luz"><stop offset=".25" stop-color="#FFC52E"/><stop offset="1" stop-color="#FFC52E" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="200" fill="url(#luz)" opacity="${(L*.75).toFixed(2)}"/>${SA.map((s,i)=>{const p=o.cheia?{n:1,a:1}:prog(s.id),k=p?Math.min(1,p.n/p.a):0,a=i*45,r=a*Math.PI/180,x=200+107*Math.sin(r),y=200-107*Math.cos(r);
- return `<g class="pet" ${o.cheia?'':`data-a="meta" data-v="${s.id}"`} style="animation-delay:${i*.12}s"><g transform="rotate(${a} 200 200)"><path d="${P}" fill="#fff" stroke="${s.h}" stroke-width="4" stroke-linejoin="round" ${p?'':'stroke-dasharray="7 7"'}/><g class="cheia" style="transform:scale(${k?0.45+k*.55:0})"><path d="${P}" fill="${s.h}"/></g></g><circle cx="${x}" cy="${y}" r="24" fill="#fff"/><text x="${x}" y="${y+10}" font-size="28" text-anchor="middle">${s.i}</text></g>`}).join('')}
- <circle cx="200" cy="200" r="49" fill="#FFC52E" stroke="#fff" stroke-width="4"/><text x="200" y="${o.txt!=null?200:211}" text-anchor="middle" fill="#20254F" font-family="Baloo 2,sans-serif" font-weight="800" font-size="30">${o.txt??'2027'}</text>${o.txt!=null?'<text x="200" y="222" text-anchor="middle" fill="#20254F" font-size="16">pontos</text>':''}</svg>`}
+/* catavento: cada pá é uma saúde; só gira quando a pessoa mexe (GIRA) */
+let GIRA=false;
+const ESC={esp:'#6B4EC0',men:'#2268BE',fis:'#C94737',fam:'#BE4482',fin:'#1B7F54',pro:'#C5820F',soc:'#16838F',amb:'#698D22'};
+function flor(o={}){const P='M0 0L0 -172Q80 -142 69 -69Q37 -47 0 0Z',fi=o.foco?SA.findIndex(x=>x.id===o.foco):0,g=o.foco?720-fi*45:720,rod=GIRA||o.gira;
+ return `<svg class="flor ${o.abre?'abre':''} ${o.foco?'peq':''}" viewBox="0 0 400 ${o.foco?372:440}" role="img" aria-label="Catavento das 8 saúdes"><rect x="194" y="186" width="12" height="250" rx="5" fill="#B98A5A"/><g class="${rod?'roda':''}" style="--g:${g}deg;transform:rotate(${g}deg);transform-origin:200px 186px">${SA.map((s,i)=>{const p=o.cheia||o.foco?{n:1,a:1}:prog(s.id),k=p?Math.min(1,p.n/p.a):0,a=i*45,q=c=>o.foco&&o.foco!==s.id?`color-mix(in srgb,${c} 42%,#fff)`:c;
+ return `<g class="pet" ${o.cheia||o.foco?'':`data-a="meta" data-v="${s.id}"`} style="animation-delay:${i*.1}s"><g transform="translate(200 186) rotate(${a})"><path d="${P}" fill="#fff" stroke="${q(s.h)}" stroke-width="4" stroke-linejoin="round"/><g class="cheia" style="transform:scale(${k?0.45+k*.55:0})"><path d="${P}" fill="${q(s.h)}"/></g><path d="M0 0L0 -172Q28 -90 0 0Z" fill="${q(ESC[s.id])}"/><g transform="translate(41 -100)"><g class="${rod?'desroda':''}" style="--a:${-a}deg;--g:${-g-a}deg;transform:rotate(${-g-a}deg)"><circle r="22" fill="#fff"/><text y="9" font-size="26" text-anchor="middle">${s.i}</text></g></g></g></g>`}).join('')}</g>
+ <circle cx="200" cy="186" r="${o.foco?20:42}" fill="#FFC52E" stroke="#fff" stroke-width="4"/>${o.foco?'':`<text x="200" y="${o.txt!=null?189:196}" text-anchor="middle" fill="#20254F" font-family="Baloo 2,sans-serif" font-weight="800" font-size="28">${o.txt??'2027'}</text>${o.txt!=null?'<text x="200" y="208" text-anchor="middle" fill="#20254F" font-size="15">pontos</text>':''}`}</svg>`}
 
 /* ---------- começo (presente) ---------- */
 const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -177,13 +179,13 @@ const barra=(n,h)=>`<div class="passos" style="--h:${h||'var(--eu)'}" aria-hidde
 function comeco(){const p=S.passo;
  if(!S.eu)return `<div class="meio"><h1>Meu 2027</h1><p>Quem vai usar este app na sua família?</p><label>Seu nome<input type="text" lang="pt-BR" spellcheck="true" autocorrect="on" autocapitalize="sentences" id="n1" maxlength="20"></label><label>Os outros, separados por vírgula<input type="text" lang="pt-BR" spellcheck="true" autocorrect="on" autocapitalize="sentences" id="n2" placeholder="Ana, Beto, Caio"></label><button class="bt" data-a="nomes">Continuar</button></div>`;
  if(p===0){const g=S.de&&S.de!==S.eu;return `<div class="meio c">${flor({cheia:1,abre:1})}<h1>${E(S.eu)}, ${g?'este presente é seu':'vamos começar'}</h1><p>${g?`${E(S.de)} preparou um 2027 para a família fazer junta.`:'Primeiro monte o seu. Depois envie o de cada um.'}</p><p class="mut">Seus sonhos do ano nas 8 saúdes. E 1 minuto por dia para chegar lá.</p><button class="bt" data-a="ir" data-v="${app()?2:1}">${g?'Abrir meu presente':'Começar'}</button><button class="lk" data-a="ir" data-v="20">Já preenchi em outro aparelho</button></div>`}
- if(p===1)return `<div class="meio"><h1>Guarde na tela do celular</h1><p>Faça isso <b>antes de preencher</b>. Assim suas metas ficam no lugar certo.</p><div class="card">${(iOS?['Na barra do endereço, toque nos 3 risquinhos ☰ (em alguns iPhones, nos 3 pontinhos)','Toque em "Compartilhar"','Toque em "Ver Mais" e depois em "Adicionar à Tela de Início"','Feche aqui e abra pelo ícone da estrela']:['Toque nos 3 pontinhos do navegador','Escolha "Adicionar à tela inicial"','Feche aqui e abra pelo ícone da estrela']).map((t,i)=>`<div class="lin"><span class="ico num" style="--h:var(--eu)">${i+1}</span><span class="cre">${t}</span></div>`).join('')}</div><button class="lk" data-a="ir" data-v="2">Prefiro usar aqui no navegador</button><button class="lk" data-a="ir" data-v="20">Já preenchi em outro aparelho</button></div>`;
+ if(p===1)return `<div class="meio"><h1>Guarde na tela do celular</h1><p>Faça isso <b>antes de preencher</b>. Assim suas metas ficam no lugar certo.</p><div class="card">${(iOS?['Na barra do endereço, toque nos 3 risquinhos ☰ (em alguns iPhones, nos 3 pontinhos)','Toque em "Compartilhar"','Toque em "Ver Mais" e depois em "Adicionar à Tela de Início"','Feche aqui e abra pelo ícone do catavento']:['Toque nos 3 pontinhos do navegador','Escolha "Adicionar à tela inicial"','Feche aqui e abra pelo ícone do catavento']).map((t,i)=>`<div class="lin"><span class="ico num" style="--h:var(--eu)">${i+1}</span><span class="cre">${t}</span></div>`).join('')}</div><button class="lk" data-a="ir" data-v="2">Prefiro usar aqui no navegador</button><button class="lk" data-a="ir" data-v="20">Já preenchi em outro aparelho</button></div>`;
  if(p===20)return `<div class="meio"><h1>Trazer minhas metas</h1><p>Cole aqui o texto que você copiou.</p><textarea id="cola" aria-label="Texto copiado"></textarea><button class="bt" data-a="traz">Trazer minhas metas</button><button class="lk" data-a="ir" data-v="0">Voltar</button></div>`;
  if(p>=2&&p<10)return editor(SA[p-2].id,p-2);
  if(p===10)return telaFoco(true);
  return `<div class="meio"><h1>Falta só o alarme</h1><p>Se não quiser fazer agora, toque em Terminei. Dá para fazer depois em ⚙️.</p>${alarmes()}<button class="bt" data-a="fim">Terminei, abrir meu 2027</button></div>`}
 function editor(id,n){const s=sa(id);if(!D||D.id!==id)D={id,...(S.metas[id]||{t:'',m:'',f:'s',z:''})};
- return `<div style="--h:${s.h}">${n!=null?barra(n,s.h):''}<div class="grande">${s.i}</div><h2 class="c">Saúde ${E(s.n.toLowerCase())}</h2><p class="c mut">O que você vai fazer no dia a dia? Escolha uma ideia ou escreva a sua.</p>
+ return `<div style="--h:${s.h}">${n!=null?barra(n,s.h):''}${flor({foco:s.id})}<h2 class="c">Saúde ${E(s.n.toLowerCase())}</h2><p class="c mut">O que você vai fazer no dia a dia? Escolha uma ideia ou escreva a sua.</p>
  ${s.s.map((x,i)=>`<button class="op ${D.t===x[0]?'on':''}" data-a="sug" data-v="${i}">${x[0]}<small>Dia difícil: ${x[1].toLowerCase()}</small></button>`).join('')}
  <label>Minha rotina<input type="text" lang="pt-BR" spellcheck="true" autocorrect="on" autocapitalize="sentences" data-d="t" maxlength="90" value="${E(D.t)}"></label>
  <label>No dia difícil, eu faço só<input type="text" lang="pt-BR" spellcheck="true" autocorrect="on" autocapitalize="sentences" data-d="m" maxlength="90" value="${E(D.m)}"></label>
@@ -201,13 +203,13 @@ function alarmes(){return `<div class="card"><h3>Alarme de todo dia</h3><p>Use o
 function abreCheck(dia,extra){dia=dia||hoje();const f=extra?[extra]:S.focos.filter(id=>S.metas[id]);if(!f.length){V='foco';return}
  V='check';D={dia,f,i:0,r:{...(S.dias[dia]?.r||{})}}}
 function check(){if(D.i>=D.f.length)return feito();const s=sa(D.f[D.i]),m=S.metas[s.id];
- return `<div class="passos" style="--h:${s.h}">${D.f.map((_,i)=>`<i class="${i<=D.i?'on':''}"></i>`).join('')}</div><div class="meio" style="--h:${s.h}"><p class="c mut">${D.dia===hoje()?'Hoje':'Dia '+br(D.dia)} · ${E(s.n)}</p><div class="grande">${s.i}</div><h1 class="c">${E(m.t)}</h1>
+ return `<div class="passos" style="--h:${s.h}">${D.f.map((_,i)=>`<i class="${i<=D.i?'on':''}"></i>`).join('')}</div><div class="meio" style="--h:${s.h}"><p class="c mut">${D.dia===hoje()?'Hoje':'Dia '+br(D.dia)} · ${E(s.n)}</p>${flor({foco:s.id})}<h1 class="c">${E(m.t)}</h1>
  <button class="res" style="background:${s.h}" data-a="resp" data-v="2">Fiz</button>
  ${m.m?`<button class="res" style="background:color-mix(in srgb,${s.h} 35%,#fff)" data-a="resp" data-v="1">Fiz o mínimo<small>${E(m.m)}</small></button>`:''}
  <button class="res" style="background:#fff" data-a="resp" data-v="0">${D.dia===hoje()?'Hoje não':'Não fiz'}</button></div><button class="lk" data-a="fecha">Agora não</button>`}
 function feito(){const p=ptsDia(S.dias[D.dia]),algo=Object.values(S.dias[D.dia].r).some(v=>v>0),d=minha();
  return `<div class="meio c">${flor({txt:pontos()})}<h1>${algo?'Feito!':'Valeu pela sinceridade'}</h1><p>${no27(D.dia)?`+${p} pontos neste dia.`:'Aquecimento: os pontos começam em 1º de janeiro.'} ${algo?'':'Responder também conta. Amanhã tem de novo.'}</p>
- ${S.on.dupla&&d.length&&D.dia===hoje()?`<a class="bt zap" target="_blank" rel="noopener" href="${E(zap(`Fiz meu check-in de hoje no Meu 2027 ✅\n${lista(d)}, e o seu? É 1 minuto.`))}">Avisar minha dupla (${E(lista(d))})</a>`:''}<button class="bt cl" data-a="fecha">Ver minha estrela</button></div>`}
+ ${S.on.dupla&&d.length&&D.dia===hoje()?`<a class="bt zap" target="_blank" rel="noopener" href="${E(zap(`Fiz meu check-in de hoje no Meu 2027 ✅\n${lista(d)}, e o seu? É 1 minuto.`))}">Avisar minha dupla (${E(lista(d))})</a>`:''}<button class="bt cl" data-a="fecha">Ver meu catavento</button></div>`}
 
 /* ---------- abas ---------- */
 const topo=t=>`<div class="topo"><h1>${t}</h1><button class="eng" data-a="ajustes" aria-label="Ajustes">⚙️</button></div>`;
@@ -220,7 +222,7 @@ function abaHoje(){const h=hoje(),d=ck(h),o=mais(h,-1),mu=todos(),mk=mu.filter(m
  (re?`<div class="card aviso"><h2>Hoje é dia de reunião</h2><p>Chame todo mundo. O app conduz.</p><button class="bt" data-a="reuniao">Começar a reunião</button></div>`:'')+
  (cb?`<div class="card"><h3>Combinado da semana</h3><p>Semana passada foram ${cb.n} de 7 check-ins. O combinado é: <b>${E(cb.t)}</b>.</p><button class="bt" data-a="cumpri" data-v="${cb.p}">Cumpri</button></div>`:'')+
  `<div class="card"><h3>Minhas metas de 2027</h3>${mu.length?`<div class="barra"><i style="width:${mk/mu.length*100}%"></i></div><p>${mk} de ${mu.length} ${mu.length>1?'realizadas':'realizada'}</p>`:'<p>Seu mural de sonhos ainda está vazio.</p>'}<button class="bt" data-a="aba" data-v="mural">${mu.length?'Abrir meu mural':'Montar meu mural'}</button></div>`+
- `<div class="card"><h3 class="c">Minha semana</h3>${flor({txt:pontos()})}<p class="c mut peq">Cada ponta acende quando você cumpre a rotina.</p></div>`+
+ `<div class="card"><h3 class="c">Minha semana</h3>${flor({txt:pontos()})}<p class="c mut peq">Cada pá ganha cor quando você cumpre a rotina.</p></div>`+
  `<div class="card"><h3>Meus focos agora</h3>${S.focos.filter(i=>S.metas[i]).map(linha).join('')||'<p>Nenhum foco escolhido.</p>'}<button class="bt cl" data-a="focos">Trocar focos</button><button class="bt cl" data-a="abametas">Ver a rotina das 8 saúdes</button></div>`+
  (d?`<button class="bt cl" data-a="check">Corrigir o check-in de hoje</button>`:'')+
  (!ck(o)&&S.criado<=o?`<button class="bt cl" data-a="ontem">Preencher ontem</button>`:'')+
@@ -229,7 +231,7 @@ function linha(id){const s=sa(id),m=S.metas[id],p=prog(id);
  return `<button class="lin" style="--h:${s.h}" data-a="meta" data-v="${id}"><span class="ico">${s.i}</span><span class="cre"><b>${m?E(m.t):E(s.n)}</b>${m?`<span class="mut peq">${p.n} de ${p.a} ${m.f==='m'?'neste mês':'nesta semana'}</span><span class="bols">${Array.from({length:p.a},(_,i)=>`<i class="${i<p.n?'on':''}"></i>`).join('')}</span>`:'<span class="mut peq">Toque para escolher a rotina</span>'}</span>${S.focos.includes(id)?'<span class="tag">Foco</span>':''}</button>`}
 const abaMetas=()=>`<h1>Minha rotina</h1>`+`<p class="mut">Só você vê esta tela.</p><div class="card">${SA.map(s=>linha(s.id)).join('')}</div><button class="bt cl" data-a="focos">Trocar os 3 focos</button><button class="lk" data-a="fecha">Voltar</button>`;
 function telaMeta(){const s=sa(D.id),m=S.metas[s.id];if(!m||D.ed)return editor(s.id);const tot=Object.keys(S.dias).filter(k=>no27(k)&&S.dias[k].r[s.id]>0).length;
- return `<div class="meio" style="--h:${s.h}"><div class="grande">${s.i}</div><p class="c mut">Saúde ${E(s.n.toLowerCase())}</p><h1 class="c">${E(m.t)}</h1><div class="card"><p><b>Quantas vezes:</b> ${FR.find(f=>f[0]===m.f)[1].toLowerCase()}</p>${m.m?`<p><b>No dia difícil:</b> ${E(m.m)}</p>`:''}<p><b>Feito em 2027:</b> ${tot} ${tot===1?'dia':'dias'}</p></div><button class="bt" data-a="extra" data-v="${s.id}">Marcar que fiz hoje</button><button class="bt cl" data-a="edita">Mudar esta rotina</button><button class="lk" data-a="fecha">Voltar</button></div>`}
+ return `<div class="meio" style="--h:${s.h}">${flor({foco:s.id})}<p class="c mut">Saúde ${E(s.n.toLowerCase())}</p><h1 class="c">${E(m.t)}</h1><div class="card"><p><b>Quantas vezes:</b> ${FR.find(f=>f[0]===m.f)[1].toLowerCase()}</p>${m.m?`<p><b>No dia difícil:</b> ${E(m.m)}</p>`:''}<p><b>Feito em 2027:</b> ${tot} ${tot===1?'dia':'dias'}</p></div><button class="bt" data-a="extra" data-v="${s.id}">Marcar que fiz hoje</button><button class="bt cl" data-a="edita">Mudar esta rotina</button><button class="lk" data-a="fecha">Voltar</button></div>`}
 function abaFam(){const w=seg(hoje()),r=S.reun[w],d=minha(),nd=lista(d);
  return topo('Família')+`<p class="mut">Ninguém vê suas metas, sua rotina nem seus pontos. Só o que você contar.</p>`+
  (S.on.dupla&&d.length?`<div class="card"><h2>Sua dupla: ${E(nd)}</h2><p>Vale até domingo. Na segunda a dupla muda.</p>
@@ -245,7 +247,7 @@ function abaAno(){const p=pontos(),px=S.premios.find(x=>x.p>p),h=hoje();
  `<div class="card"><h2>Carta para dezembro</h2>${S.cartaOk?(h>='2027-12-31'?`<p style="white-space:pre-wrap">${E(S.carta)}</p>`:'<p>🔒 Guardada. Ela abre em 31/12/2027.</p>'):`<p>Escreva para quem você vai ser em dezembro. Depois de guardar, ela só abre no último dia do ano.</p><textarea data-s="carta" aria-label="Carta" maxlength="3000">${E(S.carta)}</textarea><button class="bt" data-a="selar">Guardar até 31/12/2027</button>`}</div>`}
 /* mural de sonhos */
 const abaMural=()=>{const t=todos(),k=t.filter(m=>m.ok).length;return topo('Metas 2027')+`<p class="mut">Seu mural de sonhos. Toque em uma cor para escrever, juntar passos e riscar.</p>${t.length?`<p><b>${k} de ${t.length} ${t.length>1?'realizadas':'realizada'}</b></p>`:''}<div class="mural">${SA.map(s=>{const l=S.mural[s.id]||[];return `<button class="nota" style="--h:${s.h}" data-a="mural" data-v="${s.id}"><b>${s.i} ${s.c}</b><ul>${l.map(m=>`<li class="${m.ok?'ok':''}">${E(m.t)}${!m.ok&&m.p.length?` <span class="mut">(${m.p.filter(q=>q.ok).length}/${m.p.length})</span>`:''}</li>`).join('')||'<li class="mut">+ Escrever um sonho</li>'}</ul></button>`}).join('')}</div>`};
-function telaMural(){const s=sa(D.id),l=S.mural[s.id]||[];return `<div style="--h:${s.h}"><div class="grande">${s.i}</div><h1 class="c">${s.n}</h1><p class="c mut">Realizou? Toque no quadrado para riscar.</p>
+function telaMural(){const s=sa(D.id),l=S.mural[s.id]||[];return `<div style="--h:${s.h}">${flor({foco:s.id})}<h1 class="c">${s.n}</h1><p class="c mut">Realizou? Toque no quadrado para riscar.</p>
  ${l.map(m=>`<div class="sonho"><div class="l"><button class="cx ${m.ok?'on':''}" role="checkbox" aria-checked="${!!m.ok}" aria-label="${E(m.t)}" data-a="risca" data-v="${m.id}">${m.ok?'✓':''}</button><button class="tx" aria-expanded="${D.ab===m.id}" data-a="abre" data-v="${m.id}"><span class="${m.ok?'ok':''}">${E(m.t)}</span><small>${m.ok?'Realizada em '+br(m.ok):m.p.length?`${m.p.filter(q=>q.ok).length} de ${m.p.length} passos`:'Toque para dividir em passos'}</small></button></div>
  ${D.ab===m.id?`<div class="pas">${m.p.map((q,i)=>`<div class="l"><button class="cx ${q.ok?'on':''}" role="checkbox" aria-checked="${!!q.ok}" aria-label="${E(q.t)}" data-a="riscap" data-v="${i}">${q.ok?'✓':''}</button><span class="tx"><span class="${q.ok?'ok':''}">${E(q.t)}</span></span></div>`).join('')}
  <div class="add"><input type="text" lang="pt-BR" spellcheck="true" autocorrect="on" autocapitalize="sentences" data-d="np" maxlength="90" aria-label="Novo passo" placeholder="Um passo pequeno" value="${E(D.np)}"><button data-a="maisp" aria-label="Adicionar passo">+</button></div>
@@ -295,7 +297,7 @@ function R(top){const a=$('#app'),n=$('#nav');document.body.classList.toggle('ca
  else{c=false;h={hoje:abaHoje,mural:abaMural,fam:abaFam,ano:abaAno}[T]()}
  a.className=c?'cheio':'';a.innerHTML=h;
  n.innerHTML=c?'':`<nav><div>${[['hoje','☀️','Hoje'],['mural','⭐','Metas'],['fam','👨‍👩‍👧‍👦','Família'],['ano','🏆','Meu ano']].map(x=>`<button class="${T===x[0]?'on':''}" ${T===x[0]?'aria-current="page"':''} data-a="aba" data-v="${x[0]}"><span>${x[1]}</span>${x[2]}</button>`).join('')}</div></nav>`;
- if(top!==false)scrollTo(0,0);relogio()}
+ GIRA=false;if(top!==false)scrollTo(0,0);relogio()}
 function guardaMeta(){const t=D.t.trim();if(!t){toast('Escolha uma ideia ou escreva sua meta');return false}S.metas[D.id]={t,m:D.m.trim(),f:D.f,z:''};const z=D.z.trim();if(z&&!(S.mural[D.id]||[]).some(m=>m.t===z))(S.mural[D.id]=S.mural[D.id]||[]).push(sonho(z));if(S.focos.length<3&&!S.focos.includes(D.id)&&S.pronto)S.focos.push(D.id);return true}
 const A={
  mural(v){V='sonhos';D={id:v,ab:null,ns:'',np:'',tx:''}},
@@ -311,7 +313,7 @@ const A={
  nomes(){const n=limpa($('#n1').value);if(!n)return toast('Escreva seu nome');S.eu=n;S.de=n;S.fam=[...new Set([n,...$('#n2').value.split(',').map(limpa).filter(Boolean)])]},
  ir(v){S.passo=+v;D=null},pula(){S.passo++;D=null},
  sug(v){const x=sa(D.id).s[v];D.t=x[0];D.m=x[1];return 0},freq(v){D.f=v;return 0},
- guarda(){if(!D.t.trim()){toast('Escolha uma ideia ou escreva sua rotina');return 1}return depois([D.t.trim(),D.m.trim(),D.z.trim()],n=>{[D.t,D.m,D.z]=n;guardaMeta();if(!S.pronto)S.passo++;else{V=null;toast('Rotina guardada')}D=null})},
+ guarda(){if(!D.t.trim()){toast('Escolha uma ideia ou escreva sua rotina');return 1}return depois([D.t.trim(),D.m.trim(),D.z.trim()],n=>{[D.t,D.m,D.z]=n;guardaMeta();GIRA=!S.pronto;if(!S.pronto)S.passo++;else{V=null;toast('Rotina guardada')}D=null})},
  foco(v){const i=S.focos.indexOf(v);if(i>=0)S.focos.splice(i,1);else if(S.focos.length>=3){toast('Já tem 3. Toque em um para tirar.');return 1}else S.focos.push(v);return 0},
  fim(){S.pronto=true;S.criado=hoje();T='hoje';V=null;festa()},
  aba(v){T=v;V=null},fecha(){V=null;D=null},ajustes(){V='ajustes'},focos(){V='foco'},abametas(){V='rotina'},
@@ -333,7 +335,7 @@ const A={
  copia(){const t=JSON.stringify(S),c=$('#copia');c.hidden=false;c.value=t;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copiado. Cole nas suas notas.')).catch(()=>{c.select();toast('Selecionei o texto: copie e guarde.')});return 1},
  traz(){try{const x=JSON.parse($('#cola').value.trim().replace(/[“”]/g,'"'));if(x.v!==1||!x.metas||!x.dias||!x.on)throw 0;const ini=!S.pronto;if(!ini&&!confirm('Isto troca tudo que está neste celular. Continuar?'))return 1;S={...migra(x),eu:S.eu,fam:S.fam,de:S.de};if(ini){S.pronto=false;S.passo=11}V=null;toast('Dados trazidos')}catch(e){toast('Esse texto não é uma cópia válida');return 1}}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const r=A[b.dataset.a](b.dataset.v);salva();if(r!==1&&r!==2)R(r!==0)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;GIRA=['mural','meta','resp','check','ontem','ir','pula','risca','riscap','extra'].includes(b.dataset.a);const r=A[b.dataset.a](b.dataset.v);salva();if(r!==1&&r!==2)R(r!==0)});
 document.addEventListener('input',e=>{const d=e.target.dataset;if(d.d)D[d.d]=e.target.value;else if(d.p)S.premios[d.p].t=e.target.value;else if(d.s==='carta')S.carta=e.target.value;else if(d.s==='combinados')S.combinados=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean);else return;salva()});
 let ult=hoje();
 function chega(){if(S.pronto&&S.on.diario&&!ck(hoje())&&S.focos.length)abreCheck()}
